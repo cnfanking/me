@@ -1,4 +1,3 @@
-
 function main(config) {
   config["proxy-groups"] = config["proxy-groups"] || [];
   config.rules = config.rules || [];
@@ -40,7 +39,8 @@ function main(config) {
     lazy: false,
     proxies: [
       ...new Set(sgNodes),
-      "自动选择"
+      "自动选择",
+      "PROXY"
     ]
   });
 
@@ -50,7 +50,7 @@ function main(config) {
   const gptIcon = "https://img.remit.ee/i/THDm2DeX0sjY";
 
   const nodeKeywords = [
-    "新加坡-流媒体05"
+    "新加坡-流媒体05",
   ];
 
   const gptNodes = (config.proxies || [])
@@ -71,11 +71,29 @@ function main(config) {
     proxies: [
       ...new Set(gptNodes),
       "自动选择",
+      "PROXY"
     ]
   });
 
   // ==============================
-  // 3. Gemini 分流规则
+  // 3. Spotify 策略组
+  // ==============================
+  const spotifyIcon = "https://img.remit.ee/i/W1T0Zfb2KTwF";
+
+  updateGroup({
+    name: "Spotify",
+    type: "select",
+    icon: spotifyIcon,
+    proxies: [
+      "DIRECT",
+      "自动选择",
+      "PROXY"
+      
+    ]
+  });
+
+  // ==============================
+  // 4. Gemini 分流规则
   // ==============================
   const geminiRules = [
     "DOMAIN-SUFFIX,gemini.google.com,Gemini",
@@ -85,7 +103,7 @@ function main(config) {
   ];
 
   // ==============================
-  // 4. GPT 分流规则
+  // 5. GPT 分流规则
   // ==============================
   const gptRules = [
     "DOMAIN-SUFFIX,chatgpt.com,GPT",
@@ -101,11 +119,42 @@ function main(config) {
   ];
 
   // ==============================
-  // 5. 统一规则置顶并去重
+  // 6. Spotify 分流规则
+  // ==============================
+  const spotifyRules = [
+    "DOMAIN-SUFFIX,spotify.com,Spotify",
+    "DOMAIN-SUFFIX,spotify.net,Spotify",
+    "DOMAIN-SUFFIX,scdn.co,Spotify",
+    "DOMAIN-SUFFIX,spotifycdn.com,Spotify",
+    "DOMAIN-SUFFIX,spotifycdn.net,Spotify",
+    "DOMAIN-SUFFIX,pscdn.co,Spotify",
+    "DOMAIN-SUFFIX,spoti.fi,Spotify"
+  ];
+  
+  
+  
+  // ==============================
+//PROXY 全部节点策略组 用来手动选节点
+// ==============================
+const allNodes = (config.proxies || [])
+  .filter(p => p.name)
+  .map(p => p.name);
+
+updateGroup({
+  name: "PROXY",
+  type: "select",
+  proxies: [
+    ...new Set(allNodes)
+  ]
+});
+
+  // ==============================
+  // 7. 统一规则置顶并去重
   // ==============================
   const customRules = [
     ...geminiRules,
-    ...gptRules
+    ...gptRules,
+    ...spotifyRules
   ];
 
   config.rules = [
