@@ -14,15 +14,29 @@ DOMAIN-SUFFIX,alkalicore-pa.clients6.google.com
 DOMAIN-SUFFIX,proactivebackend-pa.googleapis.com
 DOMAIN-SUFFIX,robinfrontend-pa.googleapis.com
 
-# === Google 内部业务接口（覆盖 *-pa 等周边接口） ===
-DOMAIN-WILDCARD,*-pa.googleapis.com
-DOMAIN-WILDCARD,*-pa.clients6.google.com
+# === YouTube 主站、API 与视频流（含本次日志命中域名） ===
+DOMAIN-SUFFIX,youtube.com
+DOMAIN-SUFFIX,youtu.be
+DOMAIN-SUFFIX,youtube-nocookie.com
+DOMAIN-SUFFIX,withyoutube.com
+DOMAIN-SUFFIX,youtubei.googleapis.com
+DOMAIN-SUFFIX,youtube.googleapis.com
+DOMAIN-SUFFIX,googlevideo.com
+DOMAIN-SUFFIX,ytimg.com
+DOMAIN-SUFFIX,ggpht.com
 
-# === Google 账号登录与 OAuth 授权（确保账号正常登录与风控一致） ===
+# === Google 搜索与账号登录（保证风控与出口 IP 一致） ===
 DOMAIN-SUFFIX,accounts.google.com
 DOMAIN-SUFFIX,oauth2.googleapis.com
 DOMAIN-SUFFIX,oauthaccountmanager.googleapis.com
 DOMAIN-SUFFIX,notifications-pa.googleapis.com
+DOMAIN-SUFFIX,suggestqueries.google.com
+DOMAIN-SUFFIX,google.com
+DOMAIN-SUFFIX,google.com.sg
+
+# === Google 内部业务接口（覆盖 *-pa 等周边接口） ===
+DOMAIN-WILDCARD,*-pa.googleapis.com
+DOMAIN-WILDCARD,*-pa.clients6.google.com
 
 # === 静态资源与通用依赖 ===
 DOMAIN-SUFFIX,gstatic.com
