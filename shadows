@@ -15,6 +15,20 @@ DOMAIN-SUFFIX,api.github.com
 DOMAIN-KEYWORD,githubusercontent
 DOMAIN-KEYWORD,github
 DOMAIN-KEYWORD,unsplash
-DOMAIN-KEYWORD,cdninstagram
-DOMAIN-KEYWORD,instagram
 DOMAIN-KEYWORD,pikpak
+
+# === Threads ===
+DOMAIN-SUFFIX,threads.com
+DOMAIN-SUFFIX,threads.net
+
+# === Instagram ===
+DOMAIN-SUFFIX,instagram.com
+DOMAIN-SUFFIX,cdninstagram.com
+DOMAIN-SUFFIX,ig.me
+DOMAIN-SUFFIX,igcdn.com
+DOMAIN-SUFFIX,igsonar.com
+
+# === Meta 共享 CDN 与登录鉴权（避免图片/视频加载失败或账号风控） ===
+DOMAIN-SUFFIX,fbcdn.net
+DOMAIN-SUFFIX,fbsbx.com
+DOMAIN-SUFFIX,meta.com
